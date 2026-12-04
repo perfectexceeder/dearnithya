@@ -12,8 +12,9 @@
   --muted: #5a6075;
   --line: #cdd3e2;
 
-  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
-  --sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --serif: "BN Cringe Serif", var(--font-serif), Georgia, serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hand: var(--font-hand), "Comic Sans MS", cursive;
 
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
@@ -54,6 +55,24 @@ a {
   color: inherit;
 }
 
+/* The main Stay in LA site uses BN Cringe Serif. Drop the font file into
+   public/fonts/ with one of these names and it takes over automatically. */
+@font-face {
+  font-family: "BN Cringe Serif";
+  src:
+    local("BN Cringe Serif"),
+    url("/fonts/BNCringeSerif.woff2") format("woff2"),
+    url("/fonts/BNCringeSerif.otf") format("opentype");
+  font-display: swap;
+}
+
+/* Soft, rounded settings so the stand-in feels close to Cringe */
+.title,
+.banner,
+.promises li {
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+}
+
 /* ---------- Page ---------- */
 .page {
   min-height: 100vh;
@@ -90,28 +109,29 @@ a {
 }
 
 .eyebrow {
-  font-size: 13px;
+  font-family: var(--hand);
+  font-size: clamp(1.6rem, 5vw, 2rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  line-height: 1;
   color: var(--blue);
-  margin-bottom: 6px;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  margin-bottom: 8px;
 }
 
 .title {
   font-family: var(--serif);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--blue);
   font-size: clamp(3rem, 11vw, 5.2rem);
   line-height: 0.95;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .titleSmall {
   display: block;
   font-size: 0.48em;
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.01em;
   margin-bottom: 4px;
 }
@@ -123,6 +143,7 @@ a {
   background: var(--blue);
   color: var(--paper);
   font-family: var(--serif);
+  font-weight: 600;
   font-size: clamp(1.15rem, 3.4vw, 1.45rem);
   line-height: 1.2;
   transform: rotate(-1deg);
@@ -150,6 +171,7 @@ a {
   gap: 12px;
   align-items: center;
   font-family: var(--serif);
+  font-weight: 500;
   font-size: 1.1rem;
   line-height: 1.25;
   color: var(--navy);
@@ -448,11 +470,11 @@ textarea:focus {
 
   .story {
     position: relative;
-    padding-top: 60px;
+    padding-top: 90px;
   }
 
   .logo {
-    width: 160px;
+    width: clamp(220px, 19vw, 280px);
   }
 
   .promises li {

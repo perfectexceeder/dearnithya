@@ -1,16 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Public_Sans } from "next/font/google";
+import { Fraunces, Caveat } from "next/font/google";
 import "./globals.css";
 
-const serif = Newsreader({
+// Stand-in for BN Cringe Serif (the main site's heading font).
+// To use the real font, upload it to public/fonts/BNCringeSerif.woff2 (or .otf):
+// globals.css already looks for it there first.
+const serif = Fraunces({
   variable: "--font-serif",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
 });
 
-const sans = Public_Sans({
-  variable: "--font-sans",
+const hand = Caveat({
+  variable: "--font-hand",
   subsets: ["latin"],
+  weight: ["600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -35,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${hand.variable}`}>
       <body>{children}</body>
     </html>
   );
