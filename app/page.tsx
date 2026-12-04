@@ -62,18 +62,22 @@ const PROMISES = [
 
 const DEFAULT_LETTER = `Dear Mayor-Elect Raman,
 
-Congratulations on your election. I'm writing as someone who wants film and television production, and the jobs that come with it, to stay in Los Angeles.
+Congratulations. You have been given the rare and special opportunity to lead Los Angeles, a city of so many industries and walks of life. Today, I'm writing to you about one of them: the film industry, and all of the jobs it's made of.
 
-During your campaign, you made four promises to LA's production community. I'm asking you to keep them:
+During your campaign, you promised to:
 
 1. Appoint a Film Liaison by December 13th.
 2. Give that Film Liaison Deputy Mayor authority.
-3. Put a clear department funding strategy behind it.
-4. Support every level of production: small to large budgets, emerging artists to new content formats, commercials to indie to big studio films.
+3. Develop a clear department funding strategy.
+4. Support all levels of production, from emerging artists and new content formats to commercials, indie films and big studio pictures.
 
-When production leaves Los Angeles, it isn't only crews who feel it. Rental houses, caterers, post houses, drivers and the small businesses around every set feel it too. Keeping these promises would show the people who make this city's signature industry that City Hall is on their side.
+I work in film. I have friends who work in film, family who work in film, and neighbors who work in film. We are all incredibly lucky to have had the chance to contribute to this industry, from small productions to large ones, from music videos and commercials to public television.
 
-If you need suggestions for the role, the production community has them, and we're ready to help.
+Production isn't just a job. It's a dream, and work that brings together technical skill and artistic expression.
+
+The heart of LA is the film industry. We want to keep it beating.
+
+Please fulfill the promises you made during your campaign, the promises that inspired so many votes for you, and so much hope, trust and confidence in you as our mayor.
 
 Thank you,`;
 
