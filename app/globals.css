@@ -6,6 +6,7 @@
   --sky-soft: #dcebfb;
   --yellow: #f2c641;
   --yellow-soft: #fbe2a0;
+  --red: #d9472b;        /* marker red, for the deadline circle */
   --cream: #f7f3ea;
   --paper: #fffdf8;
   --ink: #1d2236;
@@ -87,7 +88,7 @@ a {
   margin-left: -3.5%;
   padding-right: 8%;
   box-sizing: content-box;
-  border: 2px solid var(--blue);
+  border: 2.5px solid var(--red);
   border-radius: 50% 46% 52% 44% / 58% 50% 54% 46%;
   transform: rotate(-4deg);
 }
