@@ -165,18 +165,6 @@ export default function Page() {
 
         {/* ---------- RIGHT: the letter ---------- */}
         <section id="write" className="card">
-          <ol className="steps">
-            <li>
-              <span className="stepNum">1</span>Add your name
-            </li>
-            <li>
-              <span className="stepNum">2</span>Make it yours
-            </li>
-            <li>
-              <span className="stepNum">3</span>Send, then pass it on
-            </li>
-          </ol>
-
           <div className="fields">
             <label>
               <span className="label">Your name</span>
