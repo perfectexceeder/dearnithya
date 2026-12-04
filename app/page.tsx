@@ -73,9 +73,9 @@ During your campaign, you promised to:
 
 I work in film. I have friends who work in film, family who work in film, and neighbors who work in film. We are all incredibly lucky to have had the chance to contribute to this industry, from small productions to large ones, from music videos and commercials to public television.
 
-Production isn't just a job. It's a dream, and work that brings together technical skill and artistic expression.
+Production isn't just a job. It's a dream, and it's what makes LA LA.
 
-The heart of LA is the film industry. We want to keep it beating.
+Los Angeles needs film. We need the jobs, we need the revenue, and we have businesses that need to stay open. But film also needs LA: the talent pool, the technical skill, the infrastructure, the landscapes. LA is film's home.
 
 Please fulfill the promises you made during your campaign, the promises that inspired so many votes for you, and so much hope, trust and confidence in you as our mayor.
 
