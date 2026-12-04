@@ -2,42 +2,23 @@
 
 import { useState } from 'react';
 
+const MAIN_SITE = 'https://stayinla.org';
 const TO_EMAIL = 'info@nithyaforthecity.com';
 const SUBJECT = "Please keep your campaign promises to LA's film workers";
 
 const PROMISES = [
-  {
-    title: (
-      <>
-        Appoint a Film Liaison by <span className="circled">Dec&nbsp;13th</span>
-      </>
-    ),
-    note: 'A named person, in place, on the timeline she committed to.',
-  },
-  {
-    title: (
-      <>
-        Give that liaison <mark>Deputy Mayor authority</mark>
-      </>
-    ),
-    note: 'Real power to get things done across City departments, not an advisory title.',
-  },
-  {
-    title: (
-      <>
-        A <mark>clear department funding strategy</mark>
-      </>
-    ),
-    note: 'A plan with money behind it, so the office can actually do the work.',
-  },
-  {
-    title: (
-      <>
-        Back <mark>every level of production</mark>
-      </>
-    ),
-    note: 'From emerging artists, new formats and micro-budgets to commercials, indies and major studio films.',
-  },
+  <>
+    Appoint a Film Liaison by <span className="circled">Dec&nbsp;13th</span>
+  </>,
+  <>
+    Give that liaison <mark>Deputy Mayor authority</mark>
+  </>,
+  <>
+    A <mark>clear department funding strategy</mark>
+  </>,
+  <>
+    Back <mark>every level of production</mark>, from micro-budgets to major studio films
+  </>,
 ];
 
 const DEFAULT_LETTER = `Dear Mayor-Elect Raman,
@@ -61,7 +42,7 @@ export default function Page() {
   const [name, setName] = useState('');
   const [neighborhood, setNeighborhood] = useState('');
   const [letter, setLetter] = useState(DEFAULT_LETTER);
-  const [status, setStatus] = useState<'' | 'opened' | 'copied' | 'shared' | 'linkCopied'>('');
+  const [status, setStatus] = useState<'' | 'opened' | 'copied' | 'linkCopied'>('');
   const [error, setError] = useState('');
 
   const signature = [name.trim() || '[Your name]', neighborhood.trim()].filter(Boolean).join('\n');
@@ -73,8 +54,7 @@ export default function Page() {
       return;
     }
     setError('');
-    const href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(fullLetter)}`;
-    window.location.href = href;
+    window.location.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(fullLetter)}`;
     setStatus('opened');
   }
 
@@ -82,18 +62,18 @@ export default function Page() {
     try {
       await navigator.clipboard.writeText(fullLetter);
       setStatus('copied');
+      setError('');
     } catch {
       setError('Could not copy. Select the letter text and copy it by hand.');
     }
   }
 
   async function handleShare() {
-    const url = window.location.href;
+    const url = window.location.origin + window.location.pathname;
     const text = 'Ask Mayor-Elect Nithya Raman to keep her four promises to LA film workers.';
     try {
       if (navigator.share) {
         await navigator.share({ title: 'Dear Nithya', text, url });
-        setStatus('shared');
       } else {
         await navigator.clipboard.writeText(url);
         setStatus('linkCopied');
@@ -104,174 +84,127 @@ export default function Page() {
   }
 
   return (
-    <main>
-      {/* ---------- HERO ---------- */}
-      <header className="hero">
-        <div className="wrap heroInner">
-          <img src="/STAYinLA_LogoBlue.png" alt="Stay in LA" className="heroLogo" />
+    <main className="page">
+      <div className="layout">
+        {/* ---------- LEFT: the situation ---------- */}
+        <section className="story">
+          <a href={MAIN_SITE} className="logoLink" aria-label="Stay in LA home">
+            <img src="/STAYinLA_LogoBlue.png" alt="Stay in LA" className="logo" />
+          </a>
 
           <p className="eyebrow">An open letter to</p>
-          <h1 className="heroTitle">
-            Mayor-Elect
-            <br />
-            <span>Nithya Raman</span>
+          <h1 className="title">
+            <span className="titleSmall">Mayor-Elect</span>
+            Nithya Raman
           </h1>
 
-          <div className="heroBanner">
-            <p>Keep your campaign promises to LA&apos;s film workers.</p>
-          </div>
+          <div className="banner">Keep your promises to LA&apos;s film workers.</div>
 
-          <a href="#write" className="btn btnYellow heroCta">
-            Write to her now
-          </a>
-        </div>
-      </header>
-
-      {/* ---------- WHY ---------- */}
-      <section className="why">
-        <div className="wrap narrow">
-          <h2 className="sectionTitle">Why this matters</h2>
-          <p className="lede">
-            Film and TV production has been leaving Los Angeles, and the people who make it here
-            are paying for it. Crews are waiting longer between jobs, and the rental houses, caterers,
-            post houses and small businesses that live off filming are feeling it too.
+          <p className="why">
+            Production has been leaving Los Angeles, and crews, vendors and the small businesses
+            around every set are feeling it. During her campaign, Nithya Raman made four promises
+            to fix that. The first deadline is days away.
           </p>
-          <p>
-            During her campaign, Nithya Raman made four specific promises to LA&apos;s production
-            community. She&apos;s about to take office, and the first deadline is days away. A flood
-            of emails now is the clearest way to show her people are paying attention.
-          </p>
-        </div>
-      </section>
 
-      {/* ---------- PROMISES ---------- */}
-      <section className="promises">
-        <div className="wrap">
-          <div className="promisesHead">
-            <h2 className="sectionTitle">The four promises</h2>
-            <span className="scribble" aria-hidden="true">
-              jobs, jobs, jobs
-            </span>
-          </div>
-
-          <ol className="promiseList">
+          <ol className="promises">
             {PROMISES.map((p, i) => (
-              <li key={i} className="promise">
-                <span className="promiseNum">{i + 1}</span>
-                <div>
-                  <h3 className="promiseTitle">{p.title}</h3>
-                  <p className="promiseNote">{p.note}</p>
-                </div>
+              <li key={i}>
+                <span className="num">{i + 1}</span>
+                <span className="promiseText">{p}</span>
               </li>
             ))}
           </ol>
 
-          <p className="aside">
-            And if the new administration needs suggestions for the role? <strong>We have them.</strong>
-          </p>
-        </div>
-      </section>
+          <a href="#write" className="btn btnYellow jump">
+            Write to her now
+          </a>
+        </section>
 
-      {/* ---------- LETTER ---------- */}
-      <section id="write" className="write">
-        <div className="wrap writeGrid">
-          <div className="writeIntro">
-            <h2 className="sectionTitle light">Send the letter</h2>
-            <p>
-              Add your name, make the letter your own if you like, and hit send. It opens in your
-              email app, addressed to Nithya and her team.
-            </p>
-            <ol className="steps">
-              <li>Fill in your name</li>
-              <li>Edit or add your own points</li>
-              <li>Send, then pass it on</li>
-            </ol>
+        {/* ---------- RIGHT: the letter ---------- */}
+        <section id="write" className="card">
+          <ol className="steps">
+            <li>
+              <span className="stepNum">1</span>Add your name
+            </li>
+            <li>
+              <span className="stepNum">2</span>Make it yours
+            </li>
+            <li>
+              <span className="stepNum">3</span>Send, then pass it on
+            </li>
+          </ol>
+
+          <div className="fields">
+            <label>
+              <span className="label">Your name</span>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="First and last name"
+                autoComplete="name"
+              />
+            </label>
+            <label>
+              <span className="label">
+                Neighborhood <em>(optional)</em>
+              </span>
+              <input
+                type="text"
+                value={neighborhood}
+                onChange={(e) => setNeighborhood(e.target.value)}
+                placeholder="e.g. Echo Park"
+              />
+            </label>
           </div>
 
-          <div className="paper">
-            <div className="row">
-              <label>
-                <span className="label">Your name</span>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="First and last name"
-                  autoComplete="name"
-                />
-              </label>
-              <label>
-                <span className="label">
-                  Neighborhood <em>(optional)</em>
-                </span>
-                <input
-                  type="text"
-                  value={neighborhood}
-                  onChange={(e) => setNeighborhood(e.target.value)}
-                  placeholder="e.g. Echo Park"
-                />
-              </label>
-            </div>
-
+          <div className="letterBox">
             <div className="meta">
-              <div>
-                <span className="metaKey">To</span> {TO_EMAIL}
-              </div>
-              <div>
-                <span className="metaKey">Subject</span> {SUBJECT}
-              </div>
+              <span>
+                <b>To</b> {TO_EMAIL}
+              </span>
+              <span>
+                <b>Subject</b> {SUBJECT}
+              </span>
             </div>
-
-            <label className="letterLabel">
-              <span className="label">Your letter</span>
-              <textarea value={letter} onChange={(e) => setLetter(e.target.value)} rows={18} />
-            </label>
+            <textarea
+              aria-label="Your letter"
+              value={letter}
+              onChange={(e) => setLetter(e.target.value)}
+            />
             <div className="signature">
               {signature.split('\n').map((line, i) => (
                 <div key={i}>{line}</div>
               ))}
             </div>
-
-            {error ? <p className="error">{error}</p> : null}
-
-            <div className="actions">
-              <button type="button" className="btn btnBlue" onClick={handleSend}>
-                Open in my email
-              </button>
-              <button type="button" className="btn btnGhost" onClick={handleCopy}>
-                {status === 'copied' ? 'Copied!' : 'Copy letter'}
-              </button>
-            </div>
-            <p className="fine">
-              Email app didn&apos;t open? Copy the letter and send it to{' '}
-              <a href={`mailto:${TO_EMAIL}`}>{TO_EMAIL}</a>.
-            </p>
           </div>
-        </div>
-      </section>
 
-      {/* ---------- PASS IT ON ---------- */}
-      <section className="pass">
-        <div className="wrap narrow center">
-          <h2 className="sectionTitle">
-            {status === 'opened' ? 'Sent? Now pass it on.' : 'Pass it on'}
-          </h2>
-          <p>
-            One email is a note. Hundreds are a message. Send this page to everyone you&apos;ve
-            worked with on a set.
+          {error ? <p className="error">{error}</p> : null}
+
+          <div className="actions">
+            <button type="button" className="btn btnBlue" onClick={handleSend}>
+              Open in my email
+            </button>
+            <button type="button" className="btn btnGhost" onClick={handleCopy}>
+              {status === 'copied' ? 'Copied!' : 'Copy letter'}
+            </button>
+            <button type="button" className="btn btnYellow" onClick={handleShare}>
+              {status === 'linkCopied' ? 'Link copied!' : 'Share this page'}
+            </button>
+          </div>
+
+          <p className="fine">
+            {status === 'opened'
+              ? 'Sent it? Now share the page with everyone you’ve worked with on a set.'
+              : 'Email app didn’t open? Copy the letter and send it to '}
+            {status === 'opened' ? null : (
+              <>
+                <a href={`mailto:${TO_EMAIL}`}>{TO_EMAIL}</a>.
+              </>
+            )}
           </p>
-          <button type="button" className="btn btnYellow" onClick={handleShare}>
-            {status === 'linkCopied' ? 'Link copied!' : 'Share this page'}
-          </button>
-        </div>
-      </section>
-
-      <footer className="footer">
-        <div className="wrap footerInner">
-          <img src="/STAYinLA_LogoBlue.png" alt="Stay in LA" className="footerLogo" />
-          <span>A Stay in LA campaign</span>
-        </div>
-      </footer>
+        </section>
+      </div>
     </main>
   );
 }
