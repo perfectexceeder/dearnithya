@@ -82,10 +82,10 @@ a {
 
 .inkCircle {
   position: absolute;
-  top: 6%;
-  bottom: 4%;
-  margin-left: -0.5%;
-  padding-right: 5%;
+  top: -18%;
+  bottom: 0%;
+  margin-left: -3.5%;
+  padding-right: 8%;
   box-sizing: content-box;
   border: 2px solid var(--blue);
   border-radius: 50% 46% 52% 44% / 58% 50% 54% 46%;

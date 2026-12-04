@@ -157,10 +157,6 @@ export default function Page() {
               </li>
             ))}
           </ol>
-
-          <a href="#write" className="btn btnYellow jump">
-            Write to her now
-          </a>
         </section>
 
         {/* ---------- RIGHT: the letter ---------- */}
