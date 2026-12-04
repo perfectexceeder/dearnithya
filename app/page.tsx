@@ -62,7 +62,7 @@ const PROMISES = [
 
 const DEFAULT_LETTER = `Dear Mayor-Elect Raman,
 
-Congratulations. You have been given the rare and special opportunity to lead Los Angeles, a city of so many industries and walks of life. Today, I'm writing to you about one of them: the film industry, and all of the jobs it's made of.
+Congratulations. You have been given the rare and special opportunity to lead Los Angeles, a city of so many industries and walks of life. Today, I'm writing to you about one of them: film and television production, and all of the jobs it's made of.
 
 During your campaign, you promised to:
 
@@ -71,9 +71,9 @@ During your campaign, you promised to:
 3. Develop a clear department funding strategy.
 4. Support all levels of production, from emerging artists and new content formats to commercials, indie films and big studio pictures.
 
-I work in film. I have friends who work in film, family who work in film, and neighbors who work in film. We are all incredibly lucky to have had the chance to contribute to this industry, from small productions to large ones, from music videos and commercials to public television.
+Many of us work in production. Those of us who don't have friends who do, family who do, and neighbors who do. We are all incredibly lucky to live in the city where so much of it gets made, from small productions to large ones, from music videos and commercials to public television.
 
-Production isn't just a job. It's a dream, and it's what makes LA LA.
+For so many people here, production isn't just a job. It's a dream, and it's what makes LA LA.
 
 Los Angeles needs film. We need the jobs, we need the revenue, and we have businesses that need to stay open. But film also needs LA: the talent pool, the technical skill, the infrastructure, the landscapes. LA is film's home.
 
