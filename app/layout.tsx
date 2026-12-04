@@ -1,15 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Caveat } from "next/font/google";
+import { Caveat } from "next/font/google";
 import "./globals.css";
-
-// Stand-in for BN Cringe Serif (the main site's heading font).
-// To use the real font, upload it to public/fonts/BNCringeSerif.woff2 (or .otf):
-// globals.css already looks for it there first.
-const serif = Fraunces({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-});
 
 const hand = Caveat({
   variable: "--font-hand",
@@ -39,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${hand.variable}`}>
+    <html lang="en" className={hand.variable}>
       <body>{children}</body>
     </html>
   );

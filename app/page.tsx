@@ -6,19 +6,58 @@ const MAIN_SITE = 'https://stayinla.org';
 const TO_EMAIL = 'info@nithyaforthecity.com';
 const SUBJECT = "Please keep your campaign promises to LA's film workers";
 
+// Words set in BN Cringe Serif, cut from a screenshot of the main site's font.
+// Each image is used as a mask, so CSS sets its color. Sizes are the PNGs' pixels.
+const TYPE = {
+  mayorElect: { src: '/type/mayor-elect.png', w: 372, h: 87, label: 'Mayor-Elect' },
+  nithyaRaman: { src: '/type/nithya-raman.png', w: 440, h: 87, label: 'Nithya Raman' },
+  banner: { src: '/type/banner.png', w: 1313, h: 87, label: "Keep your promises to LA's film workers." },
+  p1: { src: '/type/p1.png', w: 598, h: 52, label: 'Appoint a Film Liaison by Dec 13th' },
+  p2: { src: '/type/p2.png', w: 694, h: 52, label: 'Give that liaison Deputy Mayor authority' },
+  p3: { src: '/type/p3.png', w: 614, h: 52, label: 'A clear department funding strategy' },
+  p4a: { src: '/type/p4a.png', w: 531, h: 52, label: 'Back every level of production,' },
+  p4b: { src: '/type/p4b.png', w: 698, h: 52, label: 'from micro-budgets to major studio films' },
+};
+
+type TypeKey = keyof typeof TYPE;
+type Mark = { left: number; width: number; kind: 'highlight' | 'circle' };
+
+/** One line of Cringe Serif lettering. `size` is its height in em. */
+function Ink({ k, size, marks = [] }: { k: TypeKey; size: number; marks?: Mark[] }) {
+  const t = TYPE[k];
+  return (
+    <span
+      className="inkWrap"
+      style={{ width: `${(t.w / t.h) * size}em`, aspectRatio: `${t.w} / ${t.h}` }}
+    >
+      {marks.map((m, i) => (
+        <span
+          key={i}
+          className={m.kind === 'circle' ? 'inkCircle' : 'inkHighlight'}
+          style={{ left: `${m.left}%`, width: `${m.width}%` }}
+          aria-hidden="true"
+        />
+      ))}
+      <span
+        className="ink"
+        role="img"
+        aria-label={t.label}
+        style={{ WebkitMaskImage: `url(${t.src})`, maskImage: `url(${t.src})` }}
+      />
+    </span>
+  );
+}
+
+const LINE = 1.62;
+
 const PROMISES = [
-  <>
-    Appoint a Film Liaison by <span className="circled">Dec&nbsp;13th</span>
-  </>,
-  <>
-    Give that liaison <mark>Deputy Mayor authority</mark>
-  </>,
-  <>
-    A <mark>clear department funding strategy</mark>
-  </>,
-  <>
-    Back <mark>every level of production</mark>, from micro-budgets to major studio films
-  </>,
+  <Ink key="1" k="p1" size={LINE} marks={[{ kind: 'circle', left: 76.1, width: 22.9 }]} />,
+  <Ink key="2" k="p2" size={LINE} marks={[{ kind: 'highlight', left: 42.1, width: 57.1 }]} />,
+  <Ink key="3" k="p3" size={LINE} marks={[{ kind: 'highlight', left: 7.5, width: 91.5 }]} />,
+  <span key="4" className="inkStack">
+    <Ink k="p4a" size={LINE} marks={[{ kind: 'highlight', left: 19, width: 78.9 }]} />
+    <Ink k="p4b" size={LINE} />
+  </span>,
 ];
 
 const DEFAULT_LETTER = `Dear Mayor-Elect Raman,
@@ -94,11 +133,15 @@ export default function Page() {
 
           <p className="eyebrow">An open letter to</p>
           <h1 className="title">
-            <span className="titleSmall">Mayor-Elect</span>
-            Nithya Raman
+            <span className="titleSmall">
+              <Ink k="mayorElect" size={1.45} />
+            </span>
+            <Ink k="nithyaRaman" size={1.45} />
           </h1>
 
-          <div className="banner">Keep your promises to LA&apos;s film workers.</div>
+          <div className="banner">
+            <Ink k="banner" size={1.45} />
+          </div>
 
           <p className="why">
             Production has been leaving Los Angeles, and crews, vendors and the small businesses

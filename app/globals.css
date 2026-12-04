@@ -12,7 +12,7 @@
   --muted: #5a6075;
   --line: #cdd3e2;
 
-  --serif: "BN Cringe Serif", var(--font-serif), Georgia, serif;
+  --serif: Georgia, serif;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --hand: var(--font-hand), "Comic Sans MS", cursive;
 
@@ -55,22 +55,47 @@ a {
   color: inherit;
 }
 
-/* The main Stay in LA site uses BN Cringe Serif. Drop the font file into
-   public/fonts/ with one of these names and it takes over automatically. */
-@font-face {
-  font-family: "BN Cringe Serif";
-  src:
-    local("BN Cringe Serif"),
-    url("/fonts/BNCringeSerif.woff2") format("woff2"),
-    url("/fonts/BNCringeSerif.otf") format("opentype");
-  font-display: swap;
+/* Cringe Serif lettering (PNG masks, colored by CSS) */
+.inkWrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
 }
 
-/* Soft, rounded settings so the stand-in feels close to Cringe */
-.title,
-.banner,
-.promises li {
-  font-variation-settings: "SOFT" 100, "WONK" 0;
+.ink {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.inkHighlight {
+  position: absolute;
+  top: 48%;
+  height: 32%;
+  background: var(--yellow-soft);
+}
+
+.inkCircle {
+  position: absolute;
+  top: 6%;
+  bottom: 4%;
+  margin-left: -2%;
+  padding-right: 5%;
+  box-sizing: content-box;
+  border: 2px solid var(--blue);
+  border-radius: 50% 46% 52% 44% / 58% 50% 54% 46%;
+  transform: rotate(-4deg);
+}
+
+.inkStack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 /* ---------- Page ---------- */
@@ -87,7 +112,7 @@ a {
   margin: 0 auto;
   padding: 28px 20px 40px;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
 }
 
@@ -130,16 +155,19 @@ a {
 
 .titleSmall {
   display: block;
-  font-size: 0.48em;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-bottom: 4px;
+  font-size: 0.5em;
+  margin-bottom: -0.1em;
+}
+
+.title .inkWrap {
+  display: block;
 }
 
 .banner {
   display: inline-block;
   margin: 20px 0 22px;
-  padding: 8px 16px 9px;
+  max-width: 100%;
+  padding: 4px 12px;
   background: var(--blue);
   color: var(--paper);
   font-family: var(--serif);
@@ -167,12 +195,13 @@ a {
 
 .promises li {
   display: grid;
-  grid-template-columns: 30px 1fr;
+  grid-template-columns: 30px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 1.1rem;
+  /* keep every promise line the same size; the longest must fit the screen */
+  font-size: min(1.1rem, calc((100vw - 96px) / 21.8));
   line-height: 1.25;
   color: var(--navy);
 }
