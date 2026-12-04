@@ -12,11 +12,11 @@ const TYPE = {
   mayorElect: { src: '/type/mayor-elect.png', w: 1161, h: 270, label: 'Mayor-Elect' },
   nithyaRaman: { src: '/type/nithya-raman.png', w: 1374, h: 270, label: 'Nithya Raman' },
   banner: { src: '/type/banner.png', w: 2646, h: 174, label: "Keep your promises to LA's film workers." },
-  p1: { src: '/type/p1.png', w: 598, h: 52, label: 'Appoint a Film Liaison by Dec 13th' },
-  p2: { src: '/type/p2.png', w: 694, h: 52, label: 'Give that liaison Deputy Mayor authority' },
-  p3: { src: '/type/p3.png', w: 614, h: 52, label: 'A clear department funding strategy' },
-  p4a: { src: '/type/p4a.png', w: 531, h: 52, label: 'Back every level of production,' },
-  p4b: { src: '/type/p4b.png', w: 698, h: 52, label: 'from micro-budgets to major studio films' },
+  p1: { src: '/type/p1.png', w: 1238, h: 105, label: 'Appoint a Film Liaison by Dec 13th' },
+  p2: { src: '/type/p2.png', w: 1434, h: 105, label: 'Give that liaison Deputy Mayor authority' },
+  p3: { src: '/type/p3.png', w: 1270, h: 105, label: 'A clear department funding strategy' },
+  p4a: { src: '/type/p4a.png', w: 1099, h: 105, label: 'Back every level of production,' },
+  p4b: { src: '/type/p4b.png', w: 1442, h: 105, label: 'from micro-budgets to major studio films' },
 };
 
 type TypeKey = keyof typeof TYPE;
@@ -226,13 +226,13 @@ export default function Page() {
 
           <div className="actions">
             <button type="button" className="btn btnBlue" onClick={handleSend}>
-              Open in my email
+              Send
             </button>
             <button type="button" className="btn btnGhost" onClick={handleCopy}>
-              {status === 'copied' ? 'Copied!' : 'Copy letter'}
+              {status === 'copied' ? 'Copied!' : 'Copy'}
             </button>
             <button type="button" className="btn btnYellow" onClick={handleShare}>
-              {status === 'linkCopied' ? 'Link copied!' : 'Share this page'}
+              {status === 'linkCopied' ? 'Link copied!' : 'Share'}
             </button>
           </div>
 

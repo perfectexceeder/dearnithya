@@ -84,7 +84,7 @@ a {
   position: absolute;
   top: 6%;
   bottom: 4%;
-  margin-left: -2%;
+  margin-left: -0.5%;
   padding-right: 5%;
   box-sizing: content-box;
   border: 2px solid var(--blue);
@@ -201,7 +201,7 @@ a {
   font-family: var(--serif);
   font-weight: 500;
   /* keep every promise line the same size; the longest must fit the screen */
-  font-size: min(1.1rem, calc((100vw - 96px) / 21.8));
+  font-size: min(1.1rem, calc((100vw - 96px) / 22.3));
   line-height: 1.25;
   color: var(--navy);
 }
