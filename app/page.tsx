@@ -75,7 +75,7 @@ Many of us work in production. Those of us who don't have friends who do, family
 
 For so many people here, production isn't just a job. It's a dream, and it's what makes LA LA.
 
-Los Angeles needs film. We need the jobs, we need the revenue, and we have businesses that need to stay open. But film also needs LA: the talent pool, the technical skill, the infrastructure, the landscapes. LA is film's home.
+Los Angeles needs film. We need the jobs, we need the revenue, and we have businesses that need to stay open. But film also needs Los Angeles: the talent pool, the technical skill, the infrastructure, the landscapes. LA is film's home.
 
 Please fulfill the promises you made during your campaign, the promises that inspired so many votes for you, and so much hope, trust and confidence in you as our mayor.
 
