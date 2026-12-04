@@ -9,9 +9,9 @@ const SUBJECT = "Please keep your campaign promises to LA's film workers";
 // Words set in BN Cringe Serif, cut from a screenshot of the main site's font.
 // Each image is used as a mask, so CSS sets its color. Sizes are the PNGs' pixels.
 const TYPE = {
-  mayorElect: { src: '/type/mayor-elect.png', w: 372, h: 87, label: 'Mayor-Elect' },
-  nithyaRaman: { src: '/type/nithya-raman.png', w: 440, h: 87, label: 'Nithya Raman' },
-  banner: { src: '/type/banner.png', w: 1313, h: 87, label: "Keep your promises to LA's film workers." },
+  mayorElect: { src: '/type/mayor-elect.png', w: 1161, h: 270, label: 'Mayor-Elect' },
+  nithyaRaman: { src: '/type/nithya-raman.png', w: 1374, h: 270, label: 'Nithya Raman' },
+  banner: { src: '/type/banner.png', w: 2646, h: 174, label: "Keep your promises to LA's film workers." },
   p1: { src: '/type/p1.png', w: 598, h: 52, label: 'Appoint a Film Liaison by Dec 13th' },
   p2: { src: '/type/p2.png', w: 694, h: 52, label: 'Give that liaison Deputy Mayor authority' },
   p3: { src: '/type/p3.png', w: 614, h: 52, label: 'A clear department funding strategy' },
